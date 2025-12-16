@@ -1,0 +1,41 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:SpaceshipData.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="450" d:DesignHeight="450"
+             x:Class="SpaceshipData.Views.MainView"
+             x:DataType="vm:MainViewModel">
+	<Design.DataContext>
+		<!-- This only sets the DataContext for the previewer in an IDE,
+         to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+		<vm:MainViewModel />
+	</Design.DataContext>
+	<Grid Margin="20" RowSpacing="5" ColumnSpacing="5">
+		<Grid.RowDefinitions>
+			<RowDefinition Height="auto" />
+			<RowDefinition Height="auto"/>
+			<RowDefinition Height="auto"/>
+			<RowDefinition Height="auto"/>
+			<RowDefinition Height="auto"/>
+			<RowDefinition/>
+		</Grid.RowDefinitions>
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition Width="auto"/>
+			<ColumnDefinition/>
+			<ColumnDefinition Width="auto"/>
+		</Grid.ColumnDefinitions>
+		<Label>Name</Label>
+		<TextBox Grid.Column="1" Grid.ColumnSpan="2" Text="{Binding Name}"/>
+		<Label Grid.Row="1">Price</Label>
+		<TextBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Text="{Binding Price}"/>
+		<Label Grid.Row="2">Jump range (ly)</Label>
+		<TextBox Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Text="{Binding JumpRange}"/>
+		<Label Grid.Row="3">Size</Label>
+		<TextBox Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" Text="{Binding Size}"/>
+		<Label Grid.Row="4">Cargo space</Label>
+		<TextBox Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" Text="{Binding CargoSpace}"/>
+		<Button Grid.Row="5" Command="{Binding SaveCommand}" VerticalAlignment="Bottom">Save</Button>
+		<Button Grid.Row="5" Grid.Column="2" Command="{Binding LoadCommand}" VerticalAlignment="Bottom">Load</Button>
+	</Grid>
+</UserControl>
